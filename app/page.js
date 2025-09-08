@@ -1,103 +1,99 @@
+"use client";
+import HeroBanner from "@/components/HeroBannar";
 import Image from "next/image";
-
+import Link from "next/link";
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const products = [
+    {
+      id: 1,
+      name: "Wireless Headphones",
+      price: "$99",
+      image: "/headphone.webp",
+    },
+    {
+      id: 2,
+      name: "Smart Watch",
+      price: "$149",
+      image:
+        "/R.jpg",
+    },
+    { id: 3, name: "Gaming Mouse", price: "$59", image: "/mouse.avif" },
+    {
+      id: 4,
+      name: "Mechanical Keyboard",
+      price: "$129",
+      image: "/keyboard.webp",
+    },
+    {
+      id: 5,
+      name: "IPhome",
+      price: "$799",
+      image: "/iphone.webp",
+    },
+    {
+      id: 6,
+      name: "Smart Phone",
+      price: "$149",
+      image:
+        "/R.jpg",
+    },
+    { id: 7, name: "Gaming Mouse", price: "$59", image: "/mouse.avif" },
+    {
+      id: 8,
+      name: "Leptop ",
+      price: "$129",
+      image: "/keyboard.webp",
+    },
+  ];
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-gray-900">
+      <div>
+        <HeroBanner />
+      </div>
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-purple-700 to-purple-500 text-white py-20 text-center">
+        <h2 className="text-4xl md:text-6xl font-bold mb-4">
+          Shop the Best Deals
+        </h2>
+        <p className="text-lg md:text-xl mb-6">
+          Discover trendy and modern products at unbeatable prices
+        </p>
+        <button className="bg-white text-purple-700 px-6 py-3 rounded-xl font-semibold hover:bg-gray-200 transition">
+          Shop Now
+        </button>
+      </section>
+
+      {/* Products Section */}
+      <section className="py-16 px-6 md:px-12 container m-auto">
+        <h3 className="text-3xl font-bold text-center text-purple-700 mb-10">
+          Featured Products
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+          {products.map((product) => (
+            <div
+              key={product.id}
+              className="bg-white border rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition"
+            >
+              <Link href="/signup">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  width={400}
+                  height={300}
+                  className="w-60 h-60 object-cover"
+                />
+                <div className="p-4">
+                  <h4 className="text-lg font-semibold">{product.name}</h4>
+                  <p className="text-purple-700 font-bold mt-2">
+                    {product.price}
+                  </p>
+                </div>
+              </Link>
+            </div>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
     </div>
   );
 }
