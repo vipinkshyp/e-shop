@@ -30,20 +30,24 @@ export default function Home() {
       price: "$799",
       image: "/iphone.webp",
     },
-    {
-      id: 6,
-      name: "Smart Phone",
-      price: "$149",
-      image:
-        "/R.jpg",
-    },
-    { id: 7, name: "Gaming Mouse", price: "$59", image: "/mouse.avif" },
-    {
-      id: 8,
-      name: "Leptop ",
-      price: "$129",
-      image: "/keyboard.webp",
-    },
+      {
+    id: 6,
+    name: 'T-Shirt',
+    price: 29,
+    image: '/tisart2.webp'
+  },
+  {
+    id: 7,
+    name: 'Smartphone',
+    price: 699,
+    image: '/vivo.webp'
+  },
+  {
+    id: 8,
+    name: 'Running Shoes',
+    price: 79,
+    image: '/shoes1.webp'
+  }
   ];
 
   return (

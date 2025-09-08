@@ -23,14 +23,16 @@ export default function Footer() {
             <h4 className="text-md font-semibold mb-4">Categories</h4>
             <ul className="space-y-2 text-sm">
               <li><span className="text-gray-300">Electronics</span></li>
-              <li><span className="text-gray-300">Clothing</span></li>
+              <li><span className="text-gray-300">Smart Phone</span></li>
+              <li><span className="text-gray-300">Shoes</span></li>
+              <li><span className="text-gray-300">Watch</span></li>
             </ul>
           </div>
         </div>
         
         <div className="border-t border-gray-700 mt-8 pt-6 text-center">
           <p className="text-gray-300 text-sm">
-            © 2024 E-Commerce. All rights reserved.
+            © {new Date().getFullYear()} E-Commerce. All rights reserved.
           </p>
         </div>
       </div>
