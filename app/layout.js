@@ -28,7 +28,9 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <Toaster/>
           <Navbar />
+          <div>
           {children}
+          </div>
           <Footer />
         </AuthProvider>
       </body>
